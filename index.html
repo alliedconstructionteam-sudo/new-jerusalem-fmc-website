@@ -9,6 +9,40 @@
   <meta property="og:title" content="New Jerusalem Free Methodist Church">
   <meta property="og:description" content="Sunday worship at 10:00 AM in Dayton, Ohio. Worship is mainly in Swahili. Visitors are welcome.">
   <meta property="og:type" content="website">
+  <meta property="og:image" content="logo.webp">
+  <meta property="og:image:alt" content="New Jerusalem Free Methodist Church emblem">
+  <meta name="twitter:card" content="summary">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Church",
+    "name": "New Jerusalem Free Methodist Church",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "3661 Evansville Ave",
+      "addressLocality": "Dayton",
+      "addressRegion": "OH",
+      "postalCode": "45406",
+      "addressCountry": "US"
+    },
+    "email": "newjerusalemfmc@gmail.com",
+    "sameAs": [
+      "https://www.youtube.com/@thenewjerusalemfmc-ohio",
+      "https://www.instagram.com/newjerusalem.fmc/"
+    ],
+    "event": {
+      "@type": "Event",
+      "name": "Sunday Worship",
+      "eventSchedule": {
+        "@type": "Schedule",
+        "byDay": "https://schema.org/Sunday",
+        "startTime": "10:00",
+        "scheduleTimezone": "America/New_York"
+      },
+      "inLanguage": "sw"
+    }
+  }
+  </script>
   <link rel="icon" href="logo.webp" type="image/webp">
   <link rel="stylesheet" href="style.css">
 </head>
@@ -48,13 +82,25 @@
           </div>
           <p class="hero-welcome"><span class="welcome-dot" aria-hidden="true"></span><span data-i18n="heroWelcome">Wote mnakaribishwa. Njoo kama ulivyo.</span></p>
         </div>
-        <div class="hero-mark" aria-label="New Jerusalem church logo">
-          <div class="mark-orbit orbit-one" aria-hidden="true"></div>
-          <div class="mark-orbit orbit-two" aria-hidden="true"></div>
-          <div class="mark-halo" aria-hidden="true"></div>
-          <img src="logo.webp" alt="New Jerusalem Free Methodist Church globe, cross, and flame emblem" width="250" height="250">
-          <span class="mark-caption" data-i18n="markCaption">IMANI · TUMAINI · UPENDO</span>
-        </div>
+        <aside class="hero-feature" aria-label="Sunday worship details">
+          <div class="hero-feature-brand">
+            <img src="logo.webp" alt="New Jerusalem Free Methodist Church emblem" width="104" height="104">
+            <div>
+              <span class="hero-feature-kicker" data-i18n="featureKicker">KARIBU KANISANI</span>
+              <strong data-i18n="featureName">New Jerusalem</strong>
+              <span>Free Methodist Church</span>
+            </div>
+          </div>
+          <div class="hero-feature-rule" aria-hidden="true"></div>
+          <div class="hero-feature-time">
+            <span data-i18n="featureDay">KILA JUMAPILI</span>
+            <strong>10:00 <small data-i18n="featureAm">ASUBUHI</small></strong>
+            <span data-i18n="featureLanguage">Ibada hasa kwa Kiswahili</span>
+          </div>
+          <a class="hero-feature-link" href="https://www.google.com/maps/search/?api=1&query=3661+Evansville+Ave+Dayton+OH+45406" target="_blank" rel="noopener noreferrer">
+            <span data-i18n="featureDirections">3661 Evansville Ave · Pata maelekezo</span><span aria-hidden="true">↗</span>
+          </a>
+        </aside>
       </div>
       <div class="hero-bottom wrap">
         <span data-i18n="heroVerse">“Tunaleta mioyo kwa Yesu.”</span>
@@ -190,6 +236,6 @@
     </div>
     <div class="wrap footer-bottom"><span>© <span id="year"></span> New Jerusalem Free Methodist Church</span><span>Dayton, Ohio</span></div>
   </footer>
-  <script src="app.js?v=misplaced-sermon-1" defer></script>
+  <script src="app.js?v=church-refresh-2" defer></script>
 </body>
 </html>
