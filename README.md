@@ -5,7 +5,7 @@ A responsive, bilingual Swahili and English website for New Jerusalem Free Metho
 ## Pages and features
 
 - index.html — welcome, worship playlists, visitor information, ministries, prayer request, and contact links.
-- give.html — giving information. Online giving stays hidden until a verified giving URL is configured.
+- give.html — giving page with preset amounts ($10, $25, $50, $100), a custom amount field, and a Cash App button, plus cash and envelope instructions for Sunday worship.
 - style.css — shared navy, ivory, and warm gold design, with responsive layouts and keyboard focus styles.
 - app.js — language switch, playlist selection, latest-video cards, and email-app forms.
 - logo.webp — church logo used on the site.
@@ -29,7 +29,7 @@ Keep .github/workflows/update-videos.yml at that exact path so GitHub Actions ca
 
 ## Church details and playlists
 
-At the top of app.js, update CONFIG.email if the church’s contact changes. Add a verified online giving address to CONFIG.giveUrl only after the church selects its giving page. Until then, the site explains that cash and envelopes are accepted during worship.
+At the top of app.js, update CONFIG.email if the church’s contact changes. CONFIG.cashTag holds the church's Cash App cashtag without the $ (currently lisasenorbert). The give button opens https://cash.app/$cashtag/amount, so Cash App collects the payment and this site never handles card or bank details. After changing the cashtag, test with a $1 gift.
 
 The playlist IDs are stored in both app.js and fetch_videos.py. Sermons uses PLX5k0JrjGJhRvfCf0if80IdeGpnhINOqN. Praise, Worship & Choir uses PLX5k0JrjGJhR7z2M56YM1SGHI01VVaCIk. Keep the IDs in sync if either YouTube playlist changes. The player starts at the newest dated video, and the six latest cards link directly to YouTube.
 

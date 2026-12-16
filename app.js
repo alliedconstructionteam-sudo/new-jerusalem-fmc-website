@@ -1,7 +1,8 @@
 // Church details are kept here so they can be updated without changing the page layout.
 const CONFIG = {
   email: "newjerusalemfmc@gmail.com",
-  giveUrl: "",
+  // Cash App cashtag for donations (without the $). Test with a $1 gift after any change.
+  cashTag: "lisasenorbert",
   playlists: {
     sermons: "PLX5k0JrjGJhRvfCf0if80IdeGpnhINOqN",
     worship: "PLX5k0JrjGJhR7z2M56YM1SGHI01VVaCIk",
@@ -26,7 +27,7 @@ const COPY = {
     ministriesEyebrow:"Maisha ya kanisa",ministriesTitle:"Ungana nasi katika maisha ya kanisa",ministriesIntro:"Uliza kuhusu kwaya, vikundi vya wanaume na wanawake, vijana, na funzo la Biblia.",ministryChoir:"Kwaya",ministryChoirText:"Tumsifu Mungu kwa sauti na nyimbo.",ministryMen:"Ushirika wa Wanaume",ministryMenText:"Urafiki, maombi, na kutiana moyo.",ministryWomen:"Ushirika wa Wanawake",ministryWomenText:"Ushirika na kujengana katika imani.",ministryYouth:"Vijana",ministryYouthText:"Kizazi kipya kikue katika imani na kusudi.",ministryBible:"Funzo la Biblia",ministryBibleText:"Kujifunza Neno na kutembea pamoja.",ministryFootnote:"Ratiba za vikundi zinaweza kubadilika. Tafadhali uliza wakati wa ibada ya Jumapili.",
     prayerEyebrow:"Tuko pamoja",prayerTitle:"Tunaweza kukuombea?",prayerText:"Andika ujumbe wako. Programu yako ya barua pepe itafunguka ikiwa na ombi lako tayari kutumwa kwa kanisa.",prayerLabel:"Ombi lako la maombi",confidential:"Ningependa kanisa lishughulikie ombi hili kwa faragha.",sendPrayer:"Shiriki ombi",prayerMailNote:"Tovuti haihifadhi ombi lako. Barua pepe yako itafunguka; tuma tu taarifa unazojisikia huru kushiriki kwa barua pepe.",giveEyebrow:"Toa kwa furaha",giveTitle:"Saidia huduma yetu ikue",giveText:"Kila mchango unaunga mkono kanisa letu na huduma yake.",giveButton:"Jinsi ya kutoa",footerWelcome:"Tunaleta mioyo kwa Yesu",
     namePlaceholder:"Andika jina lako",contactPlaceholder:"Jinsi ya kukufikia",prayerPlaceholder:"Andika ombi lako hapa…",mailLaunch:"Barua pepe yako inafunguka ikiwa tayari imewekwa.",mailMissing:"Hatujaweza kufungua barua pepe. Wasiliana na kanisa moja kwa moja.",
-    giveHeroEyebrow:"Karibu kutoa",giveHeroTitle:"Toa kwa moyo wa shukrani",giveHeroText:"Asante kwa kuunga mkono kanisa na huduma yake.",givePanelTitle:"Ukarimu wako una maana",giveVerse:"“Mungu humpenda mtoaji mwenye furaha.” — 2 Wakorintho 9:7",givePanelText:"Kila mchango, mdogo au mkubwa, husaidia huduma yetu. Kwa sasa, unaweza kutoa wakati wa ibada ya Jumapili.",giveOnline:"Toa mtandaoni",giveComing:"Kwa sasa, unaweza kutoa wakati wa ibada ya Jumapili kwa pesa taslimu au bahasha. Tutasasisha ukurasa huu ikiwa njia nyingine iliyothibitishwa itapatikana.",giveStepsTitle:"Kutoa wakati wa ibada",giveStep1:"Jiunge nasi Jumapili saa 10:00 asubuhi.",giveStep2:"Toa kwa pesa taslimu au bahasha wakati wa ibada.",giveStep3:"Kwa taarifa ya michango, wasiliana na kanisa.",giveBack:"Rudi nyumbani",thankYou:"Asante. Mungu akubariki."
+    giveHeroEyebrow:"Karibu kutoa",giveHeroTitle:"Toa kwa moyo wa shukrani",giveHeroText:"Asante kwa kuunga mkono kanisa na huduma yake.",givePanelTitle:"Ukarimu wako una maana",giveVerse:"“Mungu humpenda mtoaji mwenye furaha.” — 2 Wakorintho 9:7",givePanelText:"Kila mchango, mdogo au mkubwa, husaidia huduma yetu. Unaweza kutoa mtandaoni kupitia Cash App au wakati wa ibada ya Jumapili.",giveChooseTitle:"Chagua kiasi",giveOther:"Kiasi kingine",giveCta:"Toa {amount} kupitia Cash App",giveCtaNone:"Toa kupitia Cash App",giveInvalid:"Weka kiasi cha $1 hadi $10,000.",giveCashNote:"Utaelekezwa kwenye Cash App kukamilisha mchango wako. Cash App ni huduma ya nje, na tovuti hii haioni wala kuhifadhi taarifa zako za malipo.",giveDirect:"Au tuma moja kwa moja kwa",giveCopy:"Nakili",giveCopied:"Imenakiliwa",giveStepsTitle:"Kutoa wakati wa ibada",giveStep1:"Jiunge nasi Jumapili saa 10:00 asubuhi.",giveStep2:"Toa kwa pesa taslimu au bahasha wakati wa ibada.",giveStep3:"Kwa taarifa ya michango, wasiliana na kanisa.",giveBack:"Rudi nyumbani",thankYou:"Asante. Mungu akubariki."
   },
   en: {
     skip:"Skip to content",navWorship:"Worship",navVisit:"Visit",navMinistries:"Ministries",navGive:"Give",
@@ -37,7 +38,7 @@ const COPY = {
     ministriesEyebrow:"Church life",ministriesTitle:"Find a way to connect",ministriesIntro:"Ask about choir, men’s and women’s fellowship, youth, and Bible study.",ministryChoir:"Choir",ministryChoirText:"Praise God together through song.",ministryMen:"Men’s Fellowship",ministryMenText:"Friendship, prayer, and encouragement.",ministryWomen:"Women’s Fellowship",ministryWomenText:"Connection and encouragement in faith.",ministryYouth:"Youth",ministryYouthText:"Helping the next generation grow in faith and purpose.",ministryBible:"Bible Study",ministryBibleText:"Learning the Word and walking together.",ministryFootnote:"Group schedules may change. Please ask during Sunday worship for current details.",
     prayerEyebrow:"You are not alone",prayerTitle:"May we pray with you?",prayerText:"Write a note for the church. Your email app will open with your request addressed to us.",prayerLabel:"Your prayer request",confidential:"I would prefer the church to handle this request privately.",sendPrayer:"Share a request",prayerMailNote:"The website does not store your request. Your email app will open; share only what you’re comfortable sending by email.",giveEyebrow:"Give with joy",giveTitle:"Help our ministry grow",giveText:"Every gift supports our church and its ministry.",giveButton:"Ways to give",footerWelcome:"Bringing hearts to Jesus",
     namePlaceholder:"Enter your name",contactPlaceholder:"How can we reach you?",prayerPlaceholder:"Write your prayer request…",mailLaunch:"Your email app is opening with a message ready to send.",mailMissing:"We couldn’t open your email app. Please contact the church directly.",
-    giveHeroEyebrow:"Give with joy",giveHeroTitle:"Give with a grateful heart",giveHeroText:"Thank you for supporting our church and its ministry.",givePanelTitle:"Your generosity matters",giveVerse:"“God loves a cheerful giver.” — 2 Corinthians 9:7",givePanelText:"Every gift, large or small, supports our ministry. For now, you can give during Sunday worship.",giveOnline:"Give online",giveComing:"For now, giving is available during Sunday worship by cash or envelope. We’ll update this page if another verified option becomes available.",giveStepsTitle:"Giving during worship",giveStep1:"Join us Sunday at 10:00 AM.",giveStep2:"Give by cash or envelope during worship.",giveStep3:"Contact the church if you need a giving statement.",giveBack:"Back home",thankYou:"Thank you. God bless you."
+    giveHeroEyebrow:"Give with joy",giveHeroTitle:"Give with a grateful heart",giveHeroText:"Thank you for supporting our church and its ministry.",givePanelTitle:"Your generosity matters",giveVerse:"“God loves a cheerful giver.” — 2 Corinthians 9:7",givePanelText:"Every gift, large or small, supports our ministry. You can give online with Cash App or during Sunday worship.",giveChooseTitle:"Choose an amount",giveOther:"Other amount",giveCta:"Give {amount} with Cash App",giveCtaNone:"Give with Cash App",giveInvalid:"Enter an amount from $1 to $10,000.",giveCashNote:"You’ll be taken to Cash App to complete your gift. Cash App is an outside service, and this website never sees or stores your payment details.",giveDirect:"Or send directly to",giveCopy:"Copy",giveCopied:"Copied",giveStepsTitle:"Giving during worship",giveStep1:"Join us Sunday at 10:00 AM.",giveStep2:"Give by cash or envelope during worship.",giveStep3:"Contact the church if you need a giving statement.",giveBack:"Back home",thankYou:"Thank you. God bless you."
   }
 };
 
@@ -68,6 +69,7 @@ function translatePage() {
     ? "New Jerusalem Free Methodist Church | Dayton, Ohio"
     : "New Jerusalem Free Methodist Church | Dayton, Ohio";
   renderPlaylist();
+  updateGive();
 }
 
 let youtubeApiPromise;
@@ -212,14 +214,56 @@ $$('form[data-subject]').forEach(form => form.addEventListener("submit", event =
   window.location.href = link;
 }));
 
-const giveButton = $("#give-online");
-if (giveButton && CONFIG.giveUrl) {
-  giveButton.href = CONFIG.giveUrl;
-  giveButton.target = "_blank";
-  giveButton.rel = "noopener noreferrer";
-  giveButton.hidden = false;
-  const givingNote = $("#give-coming");
-  if (givingNote) givingNote.hidden = true;
+// Cash App giving: preset or custom amount -> https://cash.app/$cashtag/amount
+const giveLink = $("#give-cashapp");
+let giveAmount = 25;
+function formatAmount(value) {
+  return "$" + (Number.isInteger(value) ? String(value) : value.toFixed(2));
+}
+function parseAmount(text) {
+  const cleaned = String(text).replace(/[$,\s]/g, "");
+  if (!/^\d+(\.\d{1,2})?$/.test(cleaned)) return null;
+  const value = Number(cleaned);
+  return value >= 1 && value <= 10000 ? value : null;
+}
+function updateGive() {
+  if (!giveLink) return;
+  const text = COPY[language];
+  const label = $("#give-cta");
+  const error = $("#give-error");
+  const custom = $("#give-custom");
+  const typed = custom && custom.value.trim() !== "";
+  const valid = giveAmount !== null;
+  const base = "https://cash.app/$" + encodeURIComponent(CONFIG.cashTag);
+  giveLink.href = valid ? base + "/" + giveAmount : base;
+  giveLink.setAttribute("aria-disabled", String(!valid));
+  if (label) label.textContent = valid ? text.giveCta.replace("{amount}", formatAmount(giveAmount)) : text.giveCtaNone;
+  if (error) error.textContent = typed && !valid ? text.giveInvalid : "";
+  if (custom) custom.setAttribute("aria-invalid", String(typed && !valid));
+}
+if (giveLink) {
+  $$(".amount").forEach(button => button.addEventListener("click", () => {
+    giveAmount = Number(button.dataset.amount);
+    const custom = $("#give-custom");
+    if (custom) custom.value = "";
+    $$(".amount").forEach(other => other.setAttribute("aria-pressed", String(other === button)));
+    updateGive();
+  }));
+  const customInput = $("#give-custom");
+  if (customInput) customInput.addEventListener("input", () => {
+    $$(".amount").forEach(other => other.setAttribute("aria-pressed", "false"));
+    giveAmount = customInput.value.trim() === "" ? null : parseAmount(customInput.value);
+    updateGive();
+  });
+  giveLink.addEventListener("click", event => { if (giveAmount === null) event.preventDefault(); });
+  const copyButton = $("#copy-tag");
+  if (copyButton) copyButton.addEventListener("click", async () => {
+    try {
+      await navigator.clipboard.writeText("$" + CONFIG.cashTag);
+      copyButton.textContent = COPY[language].giveCopied;
+      setTimeout(() => { copyButton.textContent = COPY[language].giveCopy; }, 2000);
+    } catch (_) { /* Clipboard may be blocked; the cashtag is still shown on the page. */ }
+  });
 }
 
 const year = $("#year");
