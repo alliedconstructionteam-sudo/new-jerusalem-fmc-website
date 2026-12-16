@@ -29,7 +29,7 @@ Keep .github/workflows/update-videos.yml at that exact path so GitHub Actions ca
 
 ## Church details and playlists
 
-At the top of app.js, update CONFIG.email if the church’s contact changes. CONFIG.cashTag holds the church's Cash App cashtag without the $ (currently lisasenorbert). The give button opens https://cash.app/$cashtag/amount, so Cash App collects the payment and this site never handles card or bank details. After changing the cashtag, test with a $1 gift.
+At the top of app.js, update CONFIG.email if the church’s contact changes. CONFIG.zeffyUrl is empty by default. If the church creates a free Zeffy account (or any card-donation page), paste its donation link there and a "Give by card" button appears on the give page. CONFIG.cashTag holds the church's Cash App cashtag without the $ (currently lisasenorbert). The give button opens https://cash.app/$cashtag/amount, so Cash App collects the payment and this site never handles card or bank details. After changing the cashtag, test with a $1 gift.
 
 The playlist IDs are stored in both app.js and fetch_videos.py. Sermons uses PLX5k0JrjGJhRvfCf0if80IdeGpnhINOqN. Praise, Worship & Choir uses PLX5k0JrjGJhR7z2M56YM1SGHI01VVaCIk. Keep the IDs in sync if either YouTube playlist changes. The player starts at the newest dated video, and the six latest cards link directly to YouTube.
 
