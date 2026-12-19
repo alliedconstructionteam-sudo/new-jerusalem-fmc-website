@@ -1,114 +1,17 @@
 <!doctype html>
-<html lang="sw">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#07172b">
-  <title>Giving | New Jerusalem Free Methodist Church</title>
-  <meta name="description" content="How to support New Jerusalem Free Methodist Church in Dayton, Ohio.">
-  <link rel="icon" href="logo.webp" type="image/webp">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap">
-  <link rel="stylesheet" href="style.css">
-</head>
-<body>
-  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
-    <symbol id="i-up-right" viewBox="0 0 24 24"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></symbol>
-    <symbol id="i-left" viewBox="0 0 24 24"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></symbol>
-  </svg>
-  <a class="skip-link" href="#main" data-i18n="skip">Ruka hadi yaliyomo</a>
-  <header class="site-header">
-    <div class="header-inner wrap">
-      <a class="brand" href="index.html" aria-label="New Jerusalem Free Methodist Church home">
-        <img src="logo.webp" alt="" width="44" height="44">
-        <span class="brand-copy"><strong>New Jerusalem</strong><small>Free Methodist Church <i>·</i> Dayton</small></span>
-      </a>
-      <div class="language-switch" role="group" aria-label="Choose language">
-        <button type="button" data-lang="sw" aria-pressed="true">SW</button><span aria-hidden="true">/</span><button type="button" data-lang="en" aria-pressed="false">EN</button>
-      </div>
-    </div>
-  </header>
-  <main id="main">
-    <section class="giving-hero">
-      <div><p class="eyebrow" data-i18n="giveHeroEyebrow">Karibu kutoa</p><h1 data-i18n="giveHeroTitle">Toa kwa moyo wa shukrani</h1><p data-i18n="giveHeroText">Asante kwa kuunga mkono kanisa na huduma yake.</p></div>
-    </section>
-    <section class="giving-content giving-wide wrap">
-      <div class="give-layout">
-        <div class="giving-panel give-main">
-          <p class="eyebrow eyebrow-dark" data-i18n="giveEyebrow">Toa kwa furaha</p>
-          <h2 data-i18n="givePanelTitle">Ukarimu wako una maana</h2>
-          <p class="verse" data-i18n="giveVerse">“Mungu humpenda mtoaji mwenye furaha.” — 2 Wakorintho 9:7</p>
-
-          <div class="give-step">
-            <h3 id="give-choose-label"><span class="step-num">1</span><span data-i18n="giveChooseTitle">Chagua kiasi</span></h3>
-            <div class="amount-grid" role="group" aria-labelledby="give-choose-label">
-              <button type="button" class="amount" data-amount="10" aria-pressed="false">$10</button>
-              <button type="button" class="amount" data-amount="25" aria-pressed="true">$25</button>
-              <button type="button" class="amount" data-amount="50" aria-pressed="false">$50</button>
-              <button type="button" class="amount" data-amount="100" aria-pressed="false">$100</button>
-            </div>
-            <label class="amount-other" for="give-custom" data-i18n="giveOther">Kiasi kingine</label>
-            <div class="amount-field"><span aria-hidden="true">$</span><input id="give-custom" type="text" inputmode="decimal" autocomplete="off" placeholder="0.00" aria-describedby="give-error"></div>
-            <p class="give-error" id="give-error" role="status" aria-live="polite"></p>
-          </div>
-
-          <div class="give-step">
-            <h3 id="give-fund-label"><span class="step-num">2</span><span data-i18n="giveFundTitle">Mchango wako uende wapi?</span></h3>
-            <div class="fund-grid" role="group" aria-labelledby="give-fund-label">
-              <button type="button" class="fund" data-fund="general" aria-pressed="true" data-i18n="giveFundGeneral">Matoleo ya jumla</button>
-              <button type="button" class="fund" data-fund="choir" aria-pressed="false" data-i18n="ministryChoir">Kwaya</button>
-              <button type="button" class="fund" data-fund="youth" aria-pressed="false" data-i18n="ministryYouth">Vijana</button>
-              <button type="button" class="fund" data-fund="men" aria-pressed="false" data-i18n="ministryMen">Ushirika wa Wanaume</button>
-              <button type="button" class="fund" data-fund="women" aria-pressed="false" data-i18n="ministryWomen">Ushirika wa Wanawake</button>
-              <button type="button" class="fund" data-fund="bible" aria-pressed="false" data-i18n="ministryBible">Funzo la Biblia</button>
-            </div>
-          </div>
-
-          <div class="give-step">
-            <h3><span class="step-num">3</span><span data-i18n="giveNameTitle">Jina lako (si lazima)</span></h3>
-            <label class="sr-only" for="give-name" data-i18n="giveNameTitle">Jina lako (si lazima)</label>
-            <input class="text-input" id="give-name" type="text" autocomplete="name" aria-describedby="give-name-help">
-            <p class="form-note" id="give-name-help" data-i18n="giveNameHelp">Hutumika tu kuandika dokezo la Cash App na barua pepe ya uthibitisho. Haihifadhiwi.</p>
-          </div>
-        </div>
-
-        <aside class="give-summary" aria-labelledby="give-summary-title">
-          <div class="summary-brand"><img src="logo.webp" alt="" width="48" height="48"><div><strong>New Jerusalem</strong><span>Free Methodist Church</span></div></div>
-          <h3 id="give-summary-title" data-i18n="giveSummary">Mchango wako</h3>
-          <dl class="summary-rows">
-            <div><dt data-i18n="giveSumAmount">Kiasi</dt><dd id="sum-amount">$25</dd></div>
-            <div><dt data-i18n="giveSumFund">Mahali</dt><dd id="sum-fund">Matoleo ya jumla</dd></div>
-            <div class="summary-total"><dt data-i18n="giveSumTotal">Jumla</dt><dd id="sum-total">$25</dd></div>
-          </dl>
-          <a class="button button-gold give-submit" id="give-cashapp" href="https://cash.app/$lisasenorbert" target="_blank" rel="noopener noreferrer"><span id="give-cta">Toa $25 kupitia Cash App</span><svg class="icon" aria-hidden="true"><use href="#i-up-right"/></svg></a>
-          <a class="button button-card give-submit" id="give-zeffy" href="#" target="_blank" rel="noopener noreferrer" hidden><span data-i18n="giveZeffy">Toa kwa kadi</span><svg class="icon" aria-hidden="true"><use href="#i-up-right"/></svg></a>
-          <div class="give-note-box">
-            <span class="give-direct-label" data-i18n="giveNoteTitle">Weka dokezo hili kwenye Cash App</span>
-            <div class="note-line"><strong id="give-note">Matoleo ya jumla</strong><button type="button" class="copy-tag" id="copy-note" data-i18n="giveCopyNote">Nakili dokezo</button></div>
-          </div>
-          <p class="form-note" data-i18n="giveCashNote">Utaelekezwa kwenye Cash App kukamilisha mchango wako. Cash App ni huduma ya nje, na tovuti hii haioni wala kuhifadhi taarifa zako za malipo.</p>
-          <a class="email-link" id="give-email" href="mailto:newjerusalemfmc@gmail.com"><span data-i18n="giveEmail">Tuma barua pepe ya uthibitisho kwa kanisa</span></a>
-          <div class="give-direct">
-            <img id="give-qr" src="https://cash.app/qr/$lisasenorbert?size=180&amp;margin=0" alt="Cash App QR code for $lisasenorbert" width="88" height="88" onerror="this.hidden=true">
-            <div>
-              <span class="give-direct-label" data-i18n="giveDirect">Au tuma moja kwa moja kwa</span>
-              <strong>$lisasenorbert</strong>
-              <button type="button" class="copy-tag" id="copy-tag" data-i18n="giveCopy">Nakili</button>
-            </div>
-          </div>
-        </aside>
-      </div>
-
-      <div class="giving-panel give-other">
-        <h3 data-i18n="giveStepsTitle">Kutoa wakati wa ibada</h3>
-        <ol><li data-i18n="giveStep1">Jiunge nasi Jumapili saa 10:00 asubuhi.</li><li data-i18n="giveStep2">Toa kwa pesa taslimu au bahasha wakati wa ibada.</li><li data-i18n="giveStep3">Kwa taarifa ya michango, wasiliana na kanisa.</li></ol>
-        <p class="note" data-i18n="thankYou">Asante. Mungu akubariki.</p>
-      </div>
-      <a class="back-link" href="index.html"><svg class="icon" aria-hidden="true"><use href="#i-left"/></svg><span data-i18n="giveBack">Rudi nyumbani</span></a>
-    </section>
-  </main>
-  <footer class="site-footer"><div class="wrap footer-main"><a class="back-link" href="mailto:newjerusalemfmc@gmail.com">Email the church</a></div><div class="wrap footer-bottom"><span>© <span id="year"></span> New Jerusalem Free Methodist Church</span><span>Dayton, Ohio</span></div></footer>
-  <script src="app.js?v=give-zeffy-1" defer></script>
-</body>
-</html>
+<html lang="sw"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#07172b">
+<title>Giving | New Jerusalem Free Methodist Church</title><meta name="description" content="How to support New Jerusalem Free Methodist Church in Dayton, Ohio.">
+<link rel="icon" href="logo.webp" type="image/webp"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap"><link rel="stylesheet" href="style.css"></head>
+<body><a class="skip-link" href="#main" data-i18n="skip">Ruka hadi yaliyomo</a>
+<header class="site-header"><div class="header-inner wrap"><a class="brand" href="index.html" aria-label="New Jerusalem Free Methodist Church home"><img src="logo.webp" alt="" width="44" height="44"><span class="brand-copy"><strong>New Jerusalem</strong><small>Free Methodist Church <i>·</i> Dayton</small></span></a><div class="language-switch" role="group" aria-label="Choose language"><button type="button" data-lang="sw" aria-pressed="true">SW</button><span aria-hidden="true">/</span><button type="button" data-lang="en" aria-pressed="false">EN</button></div></div></header>
+<main id="main"><section class="giving-hero"><div><p class="eyebrow" data-i18n="giveHeroEyebrow">Karibu kutoa</p><h1 data-i18n="giveHeroTitle">Toa kwa moyo wa shukrani</h1><p data-i18n="giveHeroText">Asante kwa kuunga mkono kanisa na huduma yake.</p></div></section>
+<section class="giving-content giving-wide wrap"><div class="giving-panel give-main giving-notice"><p class="eyebrow eyebrow-dark" data-i18n="giveEyebrow">Toa kwa furaha</p><h2 data-i18n="givePanelTitle">Ukarimu wako una maana</h2><p class="verse" data-i18n="giveVerse">“Mungu humpenda mtoaji mwenye furaha.” — 2 Wakorintho 9:7</p>
+<div class="giving-safety-note" role="note"><h3 data-i18n="givePausedTitle">Michango ya mtandaoni inathibitishwa</h3><p data-i18n="givePausedText">Kwa sasa hatujaweka kiungo cha malipo ya mtandaoni. Tunathibitisha njia rasmi ya malipo inayomilikiwa na kanisa kabla ya kuchapisha taarifa hizo.</p></div>
+<h3 data-i18n="giveInPersonTitle">Kutoa wakati wa ibada</h3><p data-i18n="giveInPersonText">Unaweza kuuliza kuhusu kutoa kwa pesa taslimu au bahasha wakati wa ibada ya Jumapili. Tafadhali wasiliana na kanisa kwanza ili kuthibitisha maelezo ya sasa.</p>
+<a class="button button-navy" href="mailto:newjerusalemfmc@gmail.com?subject=Giving%20information"><span data-i18n="giveContactButton">Wasiliana na kanisa kuhusu michango</span><span aria-hidden="true">↗</span></a>
+<p class="form-note" data-i18n="giveSafetyFootnote">Usitume pesa kwa akaunti au namba binafsi kwa kutegemea tovuti hii. Tumia tu njia ya malipo ambayo uongozi wa kanisa umethibitisha moja kwa moja.</p></div>
+<a class="back-link" href="index.html"><span aria-hidden="true">←</span><span data-i18n="giveBack">Rudi nyumbani</span></a></section></main>
+<footer class="site-footer"><div class="wrap footer-main"><a class="back-link" href="mailto:newjerusalemfmc@gmail.com">Email the church</a></div><div class="wrap footer-bottom"><span>© <span id="year"></span> New Jerusalem Free Methodist Church</span><span>Dayton, Ohio</span></div></footer>
+<script src="app.js?v=privacy-giving-2" defer></script></body></html>
