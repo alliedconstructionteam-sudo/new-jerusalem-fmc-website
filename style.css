@@ -306,6 +306,39 @@ h2 { margin: 0; color: var(--text); font: 400 clamp(36px, 4.3vw, 48px)/1.1 var(-
 .site-footer .back-link { margin: 0; color: var(--on-2); }
 .site-footer .back-link:hover { color: var(--gold); }
 
+
+/* About and church identity */
+.about-section { padding-block: 88px; background: var(--card); }
+.about-intro { max-width: 760px; margin-bottom: 36px; }
+.about-intro h2 { max-width: 700px; }
+.about-lede { max-width: 690px; margin: 20px 0 0; color: var(--text-2); font-size: 18px; line-height: 1.7; }
+.about-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.about-card { min-height: 210px; padding: 28px; background: var(--paper); border: 1px solid var(--line); border-radius: 14px; }
+.about-number { display: inline-block; margin-bottom: 26px; color: var(--gold-ink); font-size: 13px; font-weight: 600; letter-spacing: .08em; }
+.about-card h3 { margin: 0 0 10px; color: var(--text); font: 400 25px/1.2 var(--serif); }
+.about-card p { margin: 0; color: var(--text-2); font-size: 15px; line-height: 1.65; }
+.about-connect { display: flex; align-items: center; justify-content: space-between; gap: 28px; margin-top: 24px; padding: 32px 36px; color: var(--on); background: var(--navy); border-radius: 14px; }
+.about-connect .eyebrow { margin-bottom: 8px; }
+.about-connect h3 { margin: 0; color: var(--on); font: 400 30px/1.15 var(--serif); }
+.about-connect p:last-child { max-width: 570px; margin: 10px 0 0; color: var(--on-2); font-size: 15px; }
+.about-socials { display: flex; flex: 0 0 auto; flex-wrap: wrap; gap: 10px; }
+.about-socials .button-outline { border-color: rgba(244,239,228,.35); }
+@media (max-width: 900px) {
+  .about-grid { grid-template-columns: 1fr; }
+  .about-card { min-height: 0; }
+  .about-number { margin-bottom: 14px; }
+  .about-connect { align-items: flex-start; flex-direction: column; }
+}
+@media (max-width: 680px) {
+  .about-section { padding-block: 64px; }
+  .about-lede { font-size: 16px; }
+  .about-card { padding: 22px; }
+  .about-connect { padding: 24px; }
+  .about-connect h3 { font-size: 26px; }
+  .about-socials { width: 100%; }
+  .about-socials .button { flex: 1 1 auto; }
+}
+
 @media (max-width: 900px) {
   .give-layout { grid-template-columns: 1fr; }
   .give-summary { position: static; }
