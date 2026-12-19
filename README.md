@@ -5,7 +5,7 @@ A responsive, bilingual Swahili and English website for New Jerusalem Free Metho
 ## Pages and features
 
 - index.html — welcome, worship playlists, visitor information, ministries, prayer request, and contact links.
-- give.html — giving page with preset amounts ($10, $25, $50, $100), a custom amount field, and a Cash App button, plus cash and envelope instructions for Sunday worship.
+- give.html — interim giving information page. Online payments are disabled until church leadership confirms an official church-owned payment destination.
 - style.css — shared navy, ivory, and warm gold design, with responsive layouts and keyboard focus styles.
 - app.js — language switch, playlist selection, latest-video cards, and email-app forms.
 - logo.webp — church logo used on the site.
@@ -29,17 +29,18 @@ Keep .github/workflows/update-videos.yml at that exact path so GitHub Actions ca
 
 ## Church details and playlists
 
-At the top of app.js, update CONFIG.email if the church’s contact changes. CONFIG.zeffyUrl is empty by default. If the church creates a free Zeffy account (or any card-donation page), paste its donation link there and a "Give by card" button appears on the give page. CONFIG.cashTag holds the church's Cash App cashtag without the $ (currently lisasenorbert). The give button opens https://cash.app/$cashtag/amount, so Cash App collects the payment and this site never handles card or bank details. After changing the cashtag, test with a $1 gift.
+At the top of app.js, update CONFIG.email if the church’s contact changes. Online giving is intentionally disabled. Before adding a payment link, church leadership should verify that the destination is controlled by the church and approve the public wording. Never publish a personal payment handle as the church donation destination.
 
 The playlist IDs are stored in both app.js and fetch_videos.py. Sermons uses PLX5k0JrjGJhRvfCf0if80IdeGpnhINOqN. Praise, Worship & Choir uses PLX5k0JrjGJhR7z2M56YM1SGHI01VVaCIk. Keep the IDs in sync if either YouTube playlist changes. The player starts at the newest dated video, and the six latest cards link directly to YouTube.
 
 ## Forms and privacy
 
-Visitor and prayer forms open the visitor’s email app with a message addressed to the church. The site does not save or send form entries on its own. Prayer requests may contain personal information, so visitors should email only what they are comfortable sharing.
+Visitor and prayer forms open the visitor’s email app with a message addressed to the church. The site does not save or send form entries on its own. Prayer requests may contain sensitive personal information. Email is not a secure channel; the form warns visitors not to include medical details, information about children, or other sensitive information.
 
 ## Before sharing
 
-- Confirm the church address, service time, and public contact details.
+- Confirm the church address, service time, and public contact details. Public directories associate 3661 Evansville Ave with another congregation, so confirm whether New Jerusalem meets at that same location.
 - Confirm both YouTube playlists are public and appropriate for the site.
+- Confirm the church owns or controls every public donation destination before enabling online giving.
 - Use member photos only with permission.
 - Open the site on both a phone and a computer after publishing.
