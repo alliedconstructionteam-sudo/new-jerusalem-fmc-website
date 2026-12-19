@@ -22,7 +22,7 @@ const CONFIG = {
 const COPY = {
   sw: {
     skip:"Ruka hadi yaliyomo",navWorship:"Ibada",navVisit:"Tembelea",navMinistries:"Huduma",navGive:"Toa",
-    eyebrow:"Kanisa la New Jerusalem · Dayton, Ohio",heroTitle:"Karibu katika familia ya kanisa",heroText:"New Jerusalem Free Methodist Church hukutana kila Jumapili saa 10:00 asubuhi. Ibada hufanyika hasa kwa Kiswahili.",heroPrimary:"Tazama ibada",heroSecondary:"Panga ziara",featureKicker:"Karibu kanisani",featureName:"New Jerusalem",featureDay:"Kila Jumapili",featureAm:"asubuhi",featureLanguage:"Ibada hasa kwa Kiswahili",featureDirections:"3661 Evansville Ave · Pata maelekezo",
+    eyebrow:"Kanisa la New Jerusalem · Dayton, Ohio",heroTitle:"Karibu katika familia ya kanisa",heroText:"New Jerusalem Free Methodist Church hukutana kila Jumapili saa 10:00 asubuhi. Ibada hufanyika hasa kwa Kiswahili.",heroVideoKicker:"Ujumbe wa hivi karibuni",heroVideoCta:"Tazama kwenye YouTube",heroPrimary:"Tazama ibada",heroSecondary:"Panga ziara",
     serviceLabel:"Ibada ya Jumapili",serviceTime:"Jumapili · 10:00 asubuhi",languageLabel:"Lugha",serviceLanguage:"Hasa kwa Kiswahili",locationLabel:"Tupate",
     worshipEyebrow:"Ibada na Neno",worshipTitle:"Tushiriki pamoja",worshipIntro:"Tazama mahubiri, sifa na maabudu, pamoja na nyimbo za kwaya kutoka kanisani kwetu.",playerLabel:"Ujumbe na ibada",youtubeLink:"Fungua YouTube",tabSermons:"Mahubiri",tabWorship:"Sifa, Maabudu na Kwaya",recentVideos:"Video mpya",noteKicker:"Karibu kuabudu",noteQuote:"“Tazama, nalifanya vitu vyote kuwa vipya.”",noteRef:"Ufunuo 21:5",noteText:"Video za hivi karibuni zinaonekana hapa. Chagua orodha ya mahubiri au sifa na maabudu.",noteCta:"Njoo uabudu nasi",
     visitEyebrow:"Ziara yako ya kwanza",visitTitle:"Tutafurahi kukuona",visitText:"Karibu kuabudu nasi Jumapili saa 10:00 asubuhi. Ibada hufanyika hasa kwa Kiswahili. Anwani na maelekezo yako hapa chini.",visitWhen:"Jumapili saa 10:00 asubuhi",visitWhenSub:"Ibada ya pamoja kila wiki",directions:"Pata maelekezo",visitCardEyebrow:"Tunakusikiliza",visitCardTitle:"Panga ziara",visitCardText:"Tuma ujumbe kabla ya ziara yako. Programu yako ya barua pepe itafunguka ili ututumie ujumbe.",nameLabel:"Jina lako",contactLabel:"Barua pepe au simu",dateLabel:"Tarehe unayotarajia kutembelea",sendVisit:"Tuma ujumbe",mailNote:"Ujumbe utafunguka kwenye programu yako ya barua pepe.",
@@ -33,7 +33,7 @@ const COPY = {
   },
   en: {
     skip:"Skip to content",navWorship:"Worship",navVisit:"Visit",navMinistries:"Ministries",navGive:"Give",
-    eyebrow:"New Jerusalem Church · Dayton, Ohio",heroTitle:"A church family in Dayton",heroText:"New Jerusalem Free Methodist Church gathers every Sunday at 10:00 AM. Worship is mainly in Swahili.",heroPrimary:"Watch a service",heroSecondary:"Plan a visit",featureKicker:"You are welcome",featureName:"New Jerusalem",featureDay:"Every Sunday",featureAm:"AM",featureLanguage:"Worship is mainly in Swahili",featureDirections:"3661 Evansville Ave · Get directions",
+    eyebrow:"New Jerusalem Church · Dayton, Ohio",heroTitle:"A church family in Dayton",heroText:"New Jerusalem Free Methodist Church gathers every Sunday at 10:00 AM. Worship is mainly in Swahili.",heroVideoKicker:"Latest message",heroVideoCta:"Watch on YouTube",heroPrimary:"Watch a service",heroSecondary:"Plan a visit",
     serviceLabel:"Sunday worship",serviceTime:"Sunday · 10:00 AM",languageLabel:"Language",serviceLanguage:"Mainly in Swahili",locationLabel:"Find us",
     worshipEyebrow:"Worship and the Word",worshipTitle:"Let’s worship together",worshipIntro:"Watch sermons, praise and worship, and choir recordings from our church.",playerLabel:"Messages and worship",youtubeLink:"Open YouTube",tabSermons:"Sermons",tabWorship:"Praise, Worship & Choir",recentVideos:"Latest videos",noteKicker:"You are welcome",noteQuote:"“Behold, I am making all things new.”",noteRef:"Revelation 21:5",noteText:"Recent videos appear here. Choose a playlist to watch sermons or praise and worship.",noteCta:"Come worship with us",
     visitEyebrow:"Your first visit",visitTitle:"We’d love to meet you",visitText:"Join us for Sunday worship at 10:00 AM. The service is mainly in Swahili. You’ll find our address and directions below.",visitWhen:"Sunday at 10:00 AM",visitWhenSub:"Worship together every week",directions:"Get directions",visitCardEyebrow:"Let’s connect",visitCardTitle:"Plan a visit",visitCardText:"Send a note before your visit. Your email app will open with a message addressed to the church.",nameLabel:"Your name",contactLabel:"Email or phone",dateLabel:"Date you plan to visit",sendVisit:"Send a message",mailNote:"This opens a message in your email app.",
@@ -156,6 +156,31 @@ function renderPlaylist() {
   $$("[data-playlist]").forEach(button => button.setAttribute("aria-pressed", String(button.dataset.playlist === activePlaylist)));
 }
 
+const PROPER_NOUNS = ["mungu","yesu","kristo","roho","mtakatifu","bwana","shetani","isaya","yeremia","ezekieli","danieli","zaburi","luka","yohana","mathayo","marko","warumi","wakorintho","wagalatia","waefeso","wafilipi","wakolosai","wathesalonike","timotheo","waebrania","yakobo","petro","ufunuo","israeli","daudi","musa","ibrahimu","biblia","jerusalemu","jumapili","god","jesus","christ","lord","holy","spirit","bible"];
+function cleanTitle(raw) {
+  let title = String(raw || "").replace(/\s*\|\s*[^|]*FMC\s*$/i, "").trim();
+  const letters = title.replace(/[^A-Za-zÀ-ÿ]/g, "");
+  if (letters.length > 6 && letters.replace(/[^A-ZÀ-Þ]/g, "").length / letters.length > 0.8) {
+    title = title.toLowerCase().replace(/(^|[:?!.]\s+)(\S)/g, (_, lead, ch) => lead + ch.toUpperCase());
+    title = title.replace(new RegExp("\\b(" + PROPER_NOUNS.join("|") + ")\\b", "g"), word => word[0].toUpperCase() + word.slice(1));
+  } else {
+    title = title.replace(/\b[A-ZÀ-Þ]{2,}\b/g, word => word.toLowerCase()).replace(/(^|[:?!.]\s+)(\S)/g, (_, lead, ch) => lead + ch.toUpperCase());
+  }
+  return title;
+}
+
+function renderHeroVideo() {
+  const link = $("#hero-video");
+  if (!link) return;
+  const latest = getLatestVideos("sermons")[0];
+  if (!latest || !latest.id) { link.hidden = true; return; }
+  link.href = "https://www.youtube.com/watch?v=" + encodeURIComponent(latest.id);
+  $("#hero-video-img").src = "https://i.ytimg.com/vi/" + encodeURIComponent(latest.id) + "/hqdefault.jpg";
+  $("#hero-video-title").textContent = cleanTitle(latest.title);
+  link.hidden = false;
+  document.querySelector(".hero").classList.add("has-video");
+}
+
 function renderLatestVideos() {
   const section = $("#recent-videos");
   const grid = $("#video-grid");
@@ -175,7 +200,7 @@ function renderLatestVideos() {
     image.alt = "";
     image.loading = "lazy";
     const title = document.createElement("span");
-    title.textContent = video.title || "Watch on YouTube";
+    title.textContent = cleanTitle(video.title) || "Watch on YouTube";
     card.append(image, title);
     grid.append(card);
   });
@@ -300,5 +325,5 @@ if (year) year.textContent = String(new Date().getFullYear());
 translatePage();
 fetch("videos.json", { cache: "no-store" })
   .then(response => response.ok ? response.json() : {})
-  .then(data => { videos = data && typeof data === "object" ? data : {}; renderPlaylist(); })
+  .then(data => { videos = data && typeof data === "object" ? data : {}; renderPlaylist(); renderHeroVideo(); })
   .catch(() => {});
