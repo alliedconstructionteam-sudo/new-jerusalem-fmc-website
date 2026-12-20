@@ -425,3 +425,6 @@ h2 { margin: 0; color: var(--text); font: 400 clamp(36px, 4.3vw, 48px)/1.1 var(-
 .giving-safety-note h3 { margin: 0 0 10px; color: var(--text); font: 400 26px/1.2 var(--serif); }
 .giving-safety-note p { margin: 0; color: var(--text-2); line-height: 1.7; }
 .prayer-privacy { max-width: 620px; }
+
+.cashapp-give-button { margin-top: 20px; }
+.cashapp-handle { margin: 10px 0 0; font-weight: 600; letter-spacing: .04em; }
