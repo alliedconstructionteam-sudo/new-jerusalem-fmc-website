@@ -5,7 +5,7 @@ A responsive, bilingual Swahili and English website for New Jerusalem Free Metho
 ## Pages and features
 
 - index.html — welcome, worship playlists, visitor information, ministries, prayer request, and contact links.
-- give.html — interim giving information page. Online payments are disabled until church leadership confirms an official church-owned payment destination.
+- give.html — interim giving information page. The giving page links to the Cash App destination supplied for the church: https://cash.app/$NewjerusalemDAYTON. Visitors are reminded to verify the account name and amount in Cash App before confirming a payment.
 - style.css — shared navy, ivory, and warm gold design, with responsive layouts and keyboard focus styles.
 - app.js — language switch, playlist selection, latest-video cards, and email-app forms.
 - logo.webp — church logo used on the site.
@@ -29,7 +29,7 @@ Keep .github/workflows/update-videos.yml at that exact path so GitHub Actions ca
 
 ## Church details and playlists
 
-At the top of app.js, update CONFIG.email if the church’s contact changes. Online giving is intentionally disabled. Before adding a payment link, church leadership should verify that the destination is controlled by the church and approve the public wording. Never publish a personal payment handle as the church donation destination.
+At the top of app.js, update CONFIG.email if the church’s contact changes. The Cash App link currently published is the church-provided destination. Church leadership should ensure the account remains church-controlled and monitored.
 
 The playlist IDs are stored in both app.js and fetch_videos.py. Sermons uses PLX5k0JrjGJhRvfCf0if80IdeGpnhINOqN. Praise, Worship & Choir uses PLX5k0JrjGJhR7z2M56YM1SGHI01VVaCIk. Keep the IDs in sync if either YouTube playlist changes. The player starts at the newest dated video, and the six latest cards link directly to YouTube.
 
