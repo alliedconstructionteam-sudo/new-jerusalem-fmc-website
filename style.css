@@ -113,6 +113,12 @@ button, a { -webkit-tap-highlight-color: transparent; }
 .service-address:hover strong { color: var(--gold-ink); }
 .address-arrow { margin-left: auto; color: var(--text-3); }
 
+/* Keep section headings clear of the sticky navigation after anchor navigation. */
+.section[id] { scroll-margin-top: 88px; }
+@media (max-width: 680px) {
+  .section[id] { scroll-margin-top: 128px; }
+}
+
 /* Sections */
 .section { padding-block: 96px; }
 .worship-section { background: var(--paper); }
