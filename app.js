@@ -150,7 +150,7 @@ const COPY = {
     "giveStep3": "Wasiliana na kanisa ikiwa unahitaji taarifa ya sadaka ulizotoa.",
     "giveBack": "Rudi kwenye ukurasa wa mwanzo",
     "thankYou": "Asante. Mungu akubariki."
-  },,
+  },
   en: {
     skip:"Skip to content",navWorship:"Worship",navVisit:"Visit",navMinistries:"Ministries",navAbout:"About",navGive:"Give",
     aboutEyebrow:"Our story",aboutTitle:"Faith, worship and community in Dayton",aboutText:"New Jerusalem Free Methodist Church is a church family in Dayton. We gather each Sunday, primarily in Swahili, to worship, learn from the Word and grow together in faith.",aboutWorshipTitle:"Worship in Swahili",aboutWorshipText:"Our Sunday service begins at 10:00 AM. Visitors are welcome to join us.",aboutWordTitle:"Sermons and teaching",aboutWordText:"Our online archive shares messages and teaching from the church.",aboutChoirTitle:"Choir and praise",aboutChoirText:"Choir songs, praise and worship are part of our shared church life.",aboutConnectEyebrow:"Stay connected",aboutConnectTitle:"Follow church life online",aboutConnectText:"Watch sermons and worship on YouTube, or follow photos and updates on Instagram.",
@@ -362,10 +362,8 @@ $$('form[data-subject]').forEach(form => form.addEventListener("submit", event =
   window.location.href = link;
 }));
 
-// Giving: amount + designation -> https://cash.app/$cashtag/amount
-// Online giving is intentionally disabled pending church verification.
-
-function updateGive() { /* Online giving is disabled until verified church-owned payment details are approved. */ }
+// The current giving page links directly to the church-provided Cash App destination.
+function updateGive() { /* No dynamic giving form is currently displayed. */ }
 
 const year = $("#year");
 if (year) year.textContent = String(new Date().getFullYear());
