@@ -434,3 +434,85 @@ h2 { margin: 0; color: var(--text); font: 400 clamp(36px, 4.3vw, 48px)/1.1 var(-
 
 .cashapp-give-button { margin-top: 20px; }
 .cashapp-handle { margin: 10px 0 0; font-weight: 600; letter-spacing: .04em; }
+
+
+/* Video player loading state and selectable playlist cards */
+.site-header { position: relative; }
+html { scroll-padding-top: 24px; }
+.section[id] { scroll-margin-top: 24px; }
+.video-frame { isolation: isolate; }
+.video-loading {
+  position: absolute;
+  z-index: 2;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  gap: 8px;
+  padding: 18px;
+  color: var(--on);
+  text-align: center;
+  background: var(--navy-2);
+  transition: opacity .2s ease;
+}
+.video-loading img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: .34;
+}
+.video-loading::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(7,23,43,.18), rgba(7,23,43,.82));
+}
+.video-loading-text, .video-loading a { position: relative; z-index: 1; }
+.video-loading-text { font-size: 14px; font-weight: 600; }
+.video-loading a { color: var(--on); font-size: 13px; text-underline-offset: 3px; }
+.video-loading.is-loaded { opacity: 0; pointer-events: none; }
+.video-card {
+  position: relative;
+  width: 100%;
+  padding-inline: 0;
+  border: 0;
+  border-top: 1px solid var(--line);
+  background: transparent;
+  text-align: left;
+  font: inherit;
+  cursor: pointer;
+}
+.video-card[aria-pressed="true"] {
+  padding-inline: 8px;
+  background: rgba(212,170,98,.12);
+  box-shadow: inset 3px 0 0 var(--gold-ink);
+}
+.video-card:focus-visible { outline-offset: -2px; }
+.video-card-state {
+  grid-column: 2;
+  color: var(--gold-ink);
+  font-size: 12px;
+  font-weight: 600;
+}
+.video-card[aria-pressed="false"] .video-card-state { color: var(--text-3); font-weight: 500; }
+@media (max-width: 680px) {
+  .header-inner { padding-bottom: 10px; }
+  .main-nav { margin-bottom: 0; }
+  .worship-layout { display: grid; grid-template-columns: minmax(0,1fr); gap: 20px; }
+  .player-card { order: 1; width: 100%; }
+  .latest-videos { order: 2; width: 100%; }
+  .worship-note { order: 3; width: 100%; }
+  .player-tabs { display: grid; grid-template-columns: 1fr 1fr; }
+  .player-tabs button { min-width: 0; min-height: 52px; line-height: 1.3; }
+  .video-card { grid-template-columns: 104px minmax(0,1fr); gap: 12px; }
+  .video-card span { font-size: 13px; }
+  .video-card-state { grid-column: 2; }
+}
+@media (max-width: 380px) {
+  .video-card { grid-template-columns: 88px minmax(0,1fr); gap: 10px; }
+  .player-tabs button { padding-inline: 6px; font-size: 12px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .video-loading { transition: none; }
+}
