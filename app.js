@@ -195,31 +195,35 @@ function translatePage() {
   updateGive();
 }
 
-let youtubeApiPromise;
-function loadYouTubeIframeAPI() {
-  if (window.YT && typeof window.YT.Player === "function") return Promise.resolve(window.YT);
-  if (youtubeApiPromise) return youtubeApiPromise;
-  youtubeApiPromise = new Promise(resolve => {
-    const previousReady = window.onYouTubeIframeAPIReady;
-    window.onYouTubeIframeAPIReady = () => {
-      if (typeof previousReady === "function") previousReady();
-      resolve(window.YT);
-    };
-    const script = document.createElement("script");
-    script.src = "https://www.youtube.com/iframe_api";
-    script.async = true;
-    document.head.append(script);
-  });
-  return youtubeApiPromise;
-}
-
 function renderPlaylist() {
   const player = $("#video-player");
   if (!player) return;
   player.replaceChildren();
   renderLatestVideos();
+
   const playlistId = CONFIG.playlists[activePlaylist];
-  if (!playlistId) {
+  const latestVideo = getLatestVideos(activePlaylist)[0];
+  const youtubeLink = $("#youtube-playlist-link");
+  if (youtubeLink && playlistId) {
+    youtubeLink.href = "https://www.youtube.com/playlist?list=" + encodeURIComponent(playlistId);
+  }
+
+  if (latestVideo && latestVideo.id) {
+    // Embed the exact first video shown for this category. Using a playlist
+    // iframe plus a separately calculated playlist index could show a
+    // different thumbnail/video after switching categories.
+    const frame = document.createElement("iframe");
+    frame.title = latestVideo.title || (activePlaylist === "sermons"
+      ? "New Jerusalem sermon on YouTube"
+      : "New Jerusalem worship video on YouTube");
+    frame.loading = "lazy";
+    frame.referrerPolicy = "strict-origin-when-cross-origin";
+    frame.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";
+    frame.allowFullscreen = true;
+    frame.src = "https://www.youtube-nocookie.com/embed/" +
+      encodeURIComponent(latestVideo.id) + "?rel=0";
+    player.append(frame);
+  } else {
     const fallback = document.createElement("div");
     fallback.className = "video-fallback";
     const inner = document.createElement("div");
@@ -232,49 +236,11 @@ function renderPlaylist() {
     inner.append(image, message);
     fallback.append(inner);
     player.append(fallback);
-  } else {
-    const frame = document.createElement("iframe");
-    frame.title = activePlaylist === "sermons" ? "New Jerusalem sermons on YouTube" : "New Jerusalem praise, worship, and choir on YouTube";
-    frame.loading = "lazy";
-    frame.referrerPolicy = "strict-origin-when-cross-origin";
-    frame.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";
-    frame.allowFullscreen = true;
-    const youtubeLink = $("#youtube-playlist-link");
-    if (youtubeLink) youtubeLink.href = "https://www.youtube.com/playlist?list=" + encodeURIComponent(playlistId);
-    const latestVideo = getLatestVideos(activePlaylist)[0];
-    const playlistPosition = Number(latestVideo?.playlistIndex);
-    const startIndex = Number.isInteger(playlistPosition) && playlistPosition > 0
-      ? playlistPosition - 1
-      : CONFIG.startIndexes[activePlaylist] || 0;
-    if (startIndex > 0) {
-      const params = new URLSearchParams({
-        listType: "playlist",
-        list: playlistId,
-        enablejsapi: "1",
-        origin: window.location.origin
-      });
-      frame.src = "https://www.youtube-nocookie.com/embed?" + params.toString();
-      player.append(frame);
-      loadYouTubeIframeAPI().then(YT => {
-        if (!frame.isConnected) return;
-        new YT.Player(frame, {
-          events: {
-            onReady: event => {
-              if (frame.isConnected) event.target.cuePlaylist({
-                list: playlistId,
-                listType: "playlist",
-              index: startIndex
-              });
-            }
-          }
-        });
-      });
-    } else {
-      frame.src = "https://www.youtube-nocookie.com/embed/videoseries?list=" + encodeURIComponent(playlistId);
-      player.append(frame);
-    }
   }
-  $$("[data-playlist]").forEach(button => button.setAttribute("aria-pressed", String(button.dataset.playlist === activePlaylist)));
+
+  $$("[data-playlist]").forEach(button =>
+    button.setAttribute("aria-pressed", String(button.dataset.playlist === activePlaylist))
+  );
 }
 
 const PROPER_NOUNS = ["mungu","yesu","kristo","roho","mtakatifu","bwana","shetani","isaya","yeremia","ezekieli","danieli","zaburi","luka","yohana","mathayo","marko","warumi","wakorintho","wagalatia","waefeso","wafilipi","wakolosai","wathesalonike","timotheo","waebrania","yakobo","petro","ufunuo","israeli","daudi","musa","ibrahimu","biblia","jerusalemu","jumapili","god","jesus","christ","lord","holy","spirit","bible"];
