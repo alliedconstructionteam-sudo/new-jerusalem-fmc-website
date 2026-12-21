@@ -366,7 +366,8 @@ $$('form[data-subject]').forEach(form => form.addEventListener("submit", event =
 function updateGive() {
   const button = $("[data-cashapp-link]");
   const handle = $("[data-cashapp-tag]");
-  const cashTag = String(CONFIG.cashTag || "").trim().replace(/^\\$/, "");
+  const rawCashTag = String(CONFIG.cashTag || "").trim();
+  const cashTag = rawCashTag.startsWith("$") ? rawCashTag.slice(1) : rawCashTag;
   if (!cashTag) {
     if (button) button.hidden = true;
     if (handle) handle.hidden = true;
