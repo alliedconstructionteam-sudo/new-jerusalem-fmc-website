@@ -362,8 +362,25 @@ $$('form[data-subject]').forEach(form => form.addEventListener("submit", event =
   window.location.href = link;
 }));
 
-// The current giving page links directly to the church-provided Cash App destination.
-function updateGive() { /* No dynamic giving form is currently displayed. */ }
+// Keep the Cash App button and displayed cashtag in sync with one church setting.
+function updateGive() {
+  const button = $("[data-cashapp-link]");
+  const handle = $("[data-cashapp-tag]");
+  const cashTag = String(CONFIG.cashTag || "").trim().replace(/^\\$/, "");
+  if (!cashTag) {
+    if (button) button.hidden = true;
+    if (handle) handle.hidden = true;
+    return;
+  }
+  if (button) {
+    button.href = "https://cash.app/$" + encodeURIComponent(cashTag);
+    button.hidden = false;
+  }
+  if (handle) {
+    handle.textContent = "$" + cashTag;
+    handle.hidden = false;
+  }
+}
 
 const year = $("#year");
 if (year) year.textContent = String(new Date().getFullYear());
