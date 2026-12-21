@@ -169,6 +169,7 @@ const $ = (selector, root = document) => root.querySelector(selector);
 const $$ = (selector, root = document) => [...root.querySelectorAll(selector)];
 let language = "sw";
 let activePlaylist = "sermons";
+let activeVideoId = "";
 let videos = {};
 
 try {
@@ -199,10 +200,12 @@ function renderPlaylist() {
   const player = $("#video-player");
   if (!player) return;
   player.replaceChildren();
-  renderLatestVideos();
 
   const playlistId = CONFIG.playlists[activePlaylist];
-  const latestVideo = getLatestVideos(activePlaylist)[0];
+  const playlistVideos = getLatestVideos(activePlaylist);
+  const latestVideo = playlistVideos.find(video => video.id === activeVideoId) || playlistVideos[0];
+  activeVideoId = latestVideo ? latestVideo.id : "";
+  renderLatestVideos(activeVideoId);
   const youtubeLink = $("#youtube-playlist-link");
   if (youtubeLink && playlistId) {
     youtubeLink.href = "https://www.youtube.com/playlist?list=" + encodeURIComponent(playlistId);
@@ -212,17 +215,42 @@ function renderPlaylist() {
     // Embed the exact first video shown for this category. Using a playlist
     // iframe plus a separately calculated playlist index could show a
     // different thumbnail/video after switching categories.
+    const poster = document.createElement("div");
+    poster.className = "video-loading";
+    poster.setAttribute("role", "status");
+    poster.setAttribute("aria-live", "polite");
+    const posterImage = document.createElement("img");
+    posterImage.src = "https://i.ytimg.com/vi/" + encodeURIComponent(latestVideo.id) + "/hqdefault.jpg";
+    posterImage.alt = "";
+    posterImage.loading = "eager";
+    const loadingText = document.createElement("span");
+    loadingText.className = "video-loading-text";
+    loadingText.textContent = language === "sw" ? "Video inafunguka…" : "Loading video…";
+    const openLink = document.createElement("a");
+    openLink.href = "https://www.youtube.com/watch?v=" + encodeURIComponent(latestVideo.id);
+    openLink.target = "_blank";
+    openLink.rel = "noopener noreferrer";
+    openLink.textContent = language === "sw" ? "Haifunguki? Tazama YouTube" : "Taking too long? Watch on YouTube";
+    openLink.hidden = true;
+    poster.append(posterImage, loadingText, openLink);
+
     const frame = document.createElement("iframe");
     frame.title = latestVideo.title || (activePlaylist === "sermons"
       ? "New Jerusalem sermon on YouTube"
       : "New Jerusalem worship video on YouTube");
-    frame.loading = "lazy";
+    frame.loading = "eager";
     frame.referrerPolicy = "strict-origin-when-cross-origin";
     frame.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";
     frame.allowFullscreen = true;
+    frame.addEventListener("load", () => {
+      poster.classList.add("is-loaded");
+      window.setTimeout(() => poster.remove(), 220);
+    }, { once: true });
+    const fallbackTimer = window.setTimeout(() => { openLink.hidden = false; }, 12000);
+    frame.addEventListener("load", () => window.clearTimeout(fallbackTimer), { once: true });
     frame.src = "https://www.youtube-nocookie.com/embed/" +
       encodeURIComponent(latestVideo.id) + "?rel=0";
-    player.append(frame);
+    player.append(poster, frame);
   } else {
     const fallback = document.createElement("div");
     fallback.className = "video-fallback";
@@ -268,7 +296,7 @@ function renderHeroVideo() {
   document.querySelector(".hero").classList.add("has-video");
 }
 
-function renderLatestVideos() {
+function renderLatestVideos(selectedId = activeVideoId) {
   const section = $("#recent-videos");
   const grid = $("#video-grid");
   if (!section || !grid) return;
@@ -277,18 +305,27 @@ function renderLatestVideos() {
   section.hidden = items.length === 0;
   items.forEach(video => {
     if (!video || !video.id) return;
-    const card = document.createElement("a");
+    const card = document.createElement("button");
+    card.type = "button";
     card.className = "video-card";
-    card.href = "https://www.youtube.com/watch?v=" + encodeURIComponent(video.id);
-    card.target = "_blank";
-    card.rel = "noopener noreferrer";
+    card.setAttribute("aria-pressed", String(video.id === selectedId));
+    card.setAttribute("aria-label", (language === "sw" ? "Cheza video: " : "Play video: ") + cleanTitle(video.title));
     const image = document.createElement("img");
     image.src = "https://i.ytimg.com/vi/" + encodeURIComponent(video.id) + "/hqdefault.jpg";
     image.alt = "";
     image.loading = "lazy";
     const title = document.createElement("span");
-    title.textContent = cleanTitle(video.title) || "Watch on YouTube";
-    card.append(image, title);
+    title.textContent = cleanTitle(video.title) || (language === "sw" ? "Cheza video" : "Play video");
+    const play = document.createElement("span");
+    play.className = "video-card-state";
+    play.setAttribute("aria-hidden", "true");
+    play.textContent = video.id === selectedId ? (language === "sw" ? "Inacheza sasa" : "Now playing") : (language === "sw" ? "Cheza" : "Play");
+    card.append(image, title, play);
+    card.addEventListener("click", () => {
+      activeVideoId = video.id;
+      renderPlaylist();
+      $("#video-player")?.scrollIntoView({ behavior: "smooth", block: "center" });
+    });
     grid.append(card);
   });
 }
@@ -311,6 +348,7 @@ $$('[data-lang]').forEach(button => button.addEventListener("click", () => {
 
 $$('[data-playlist]').forEach(button => button.addEventListener("click", () => {
   activePlaylist = button.dataset.playlist;
+  activeVideoId = "";
   renderPlaylist();
 }));
 
